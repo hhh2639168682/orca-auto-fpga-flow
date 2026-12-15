@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1280" height="625" viewBox="0 0 1280 625" role="img" aria-labelledby="title description" font-family="Noto Sans CJK SC, Noto Sans, Arial, sans-serif">
+<title id="title">时序优化任务闭环</title>
+<desc id="description">方案和评审通过后进入隔离实施和功能验证，构建经授权后执行综合与布线，Gate 根据布线证据判定。</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1D5FAD"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#08766E"/></marker>
+<marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#92580F"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="625" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="7" rx="0" fill="#102D50"/>
+<rect x="0" y="0" width="270" height="7" rx="0" fill="#08766E"/>
+<text x="48" y="69" text-anchor="start" font-size="37" font-weight="700" fill="#102D50">时序优化任务闭环</text>
+<rect x="48" y="115" width="287" height="84" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="191.5" y="151.0" text-anchor="middle" font-size="22" font-weight="700" fill="#193650">方案设计</text>
+<text x="191.5" y="177.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">定位问题路径</text>
+<rect x="347" y="115" width="287" height="84" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="490.5" y="151.0" text-anchor="middle" font-size="22" font-weight="700" fill="#193650">独立评审</text>
+<text x="490.5" y="177.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">核查风险与验证条件</text>
+<rect x="646" y="115" width="287" height="84" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="789.5" y="151.0" text-anchor="middle" font-size="22" font-weight="700" fill="#193650">RTL 实施</text>
+<text x="789.5" y="177.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">准备候选工作区并提交</text>
+<rect x="945" y="115" width="287" height="84" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="1088.5" y="151.0" text-anchor="middle" font-size="22" font-weight="700" fill="#193650">测试准备</text>
+<text x="1088.5" y="177.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">明确用例和检查点</text>
+<rect x="945" y="253" width="287" height="84" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="1088.5" y="289.0" text-anchor="middle" font-size="22" font-weight="700" fill="#193650">独立验证</text>
+<text x="1088.5" y="315.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">核对提交和仿真日志</text>
+<rect x="646" y="253" width="287" height="84" rx="10" fill="#FFF2DC" stroke="#D5A050" stroke-width="1.5"/>
+<text x="789.5" y="289.0" text-anchor="middle" font-size="22" font-weight="700" fill="#193650">构建审批</text>
+<text x="789.5" y="315.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">工程师授权构建</text>
+<rect x="347" y="253" width="287" height="84" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="490.5" y="289.0" text-anchor="middle" font-size="22" font-weight="700" fill="#193650">综合</text>
+<text x="490.5" y="315.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">登记综合报告</text>
+<rect x="48" y="253" width="287" height="84" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="191.5" y="289.0" text-anchor="middle" font-size="22" font-weight="700" fill="#193650">布局布线</text>
+<text x="191.5" y="315.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">登记布线报告</text>
+<path d="M337 157H345" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M636 157H644" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M935 157H943" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M1089 201V251" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M943 295H935" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M644 295H636" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M345 295H337" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M491 113V91H192V113" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)" stroke-dasharray="7 5"/>
+<text x="343" y="83" text-anchor="middle" font-size="15" font-weight="700" fill="#92580F">评审驳回后修订</text>
+<path d="M192 339V370H640V395" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)"/>
+<rect x="256" y="397" width="768" height="76" rx="10" fill="#FFF2DC" stroke="#D5A050" stroke-width="1.5"/>
+<text x="640.0" y="429.0" text-anchor="middle" font-size="24" font-weight="700" fill="#193650">Gate 判定布线实测</text>
+<text x="640.0" y="455.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">WNS/TNS、保持时间、脉宽与端点覆盖</text>
+<path d="M640 475V504H241V526" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)"/>
+<rect x="48" y="528" width="386" height="68" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="241.0" y="556.0" text-anchor="middle" font-size="21" font-weight="700" fill="#193650">接受候选</text>
+<text x="241.0" y="582.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">更新已接受基线</text>
+<path d="M640 475V504H640V526" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)"/>
+<rect x="447" y="528" width="386" height="68" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="640.0" y="556.0" text-anchor="middle" font-size="21" font-weight="700" fill="#193650">达到时序目标</text>
+<text x="640.0" y="582.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">符合已配置的布线检查项</text>
+<path d="M640 475V504H1039V526" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)"/>
+<rect x="846" y="528" width="386" height="68" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="1039.0" y="556.0" text-anchor="middle" font-size="21" font-weight="700" fill="#193650">未达标或预算用尽</text>
+<text x="1039.0" y="582.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">继续尝试或结束</text>
+</svg>

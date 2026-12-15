@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="1280" height="740" viewBox="0 0 1280 740" role="img" aria-labelledby="title description" font-family="Noto Sans CJK SC, Noto Sans, Arial, sans-serif">
+<title id="title">FPGA Agent Flow architecture</title>
+<desc id="description">An engineer sets goals and approves builds. Orca dispatches workers with project context. The Gate validates evidence from Git, simulation and Vivado.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1D5FAD"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#08766E"/></marker>
+<marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#92580F"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="740" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="7" rx="0" fill="#102D50"/>
+<rect x="0" y="0" width="270" height="7" rx="0" fill="#08766E"/>
+<text x="48" y="69" text-anchor="start" font-size="37" font-weight="700" fill="#102D50">FPGA Agent Flow architecture</text>
+<rect x="48" y="95" width="1184" height="60" rx="10" fill="#102D50"/>
+<text x="640.0" y="132.0" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Engineer  ·  Goals, build approval and acceptance</text>
+<rect x="48" y="177" width="1184" height="60" rx="10" fill="#1D5FAD"/>
+<text x="640.0" y="214.0" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Orca  ·  Task coordination and progress</text>
+<path d="M640 157V175" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M640 239V263" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="48" y="265" width="252" height="264" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="174.0" y="304" text-anchor="middle" font-size="23" font-weight="700" fill="#102D50">Project knowledge</text>
+<rect x="326" y="265" width="628" height="264" rx="10" fill="#F5F9FF" stroke="#1D5FAD" stroke-width="1.5"/>
+<text x="640.0" y="304" text-anchor="middle" font-size="23" font-weight="700" fill="#102D50">Multi-agent collaboration</text>
+<rect x="980" y="265" width="252" height="264" rx="10" fill="#E7F6F3" stroke="#77B7B0" stroke-width="1.5"/>
+<text x="1106.0" y="304" text-anchor="middle" font-size="23" font-weight="700" fill="#102D50">Automation</text>
+<text x="174" y="348" text-anchor="middle" font-size="19" font-weight="400" fill="#193650">Design docs and RTL</text>
+<text x="174" y="393" text-anchor="middle" font-size="19" font-weight="400" fill="#193650">FPGA and IP references</text>
+<text x="174" y="438" text-anchor="middle" font-size="19" font-weight="400" fill="#193650">Skills and MCP tools</text>
+<text x="174" y="483" text-anchor="middle" font-size="19" font-weight="400" fill="#193650">Project memory</text>
+<text x="1106" y="348" text-anchor="middle" font-size="18" font-weight="400" fill="#193650">Scheduled and event wakes</text>
+<text x="1106" y="393" text-anchor="middle" font-size="18" font-weight="400" fill="#193650">Worker concurrency</text>
+<text x="1106" y="438" text-anchor="middle" font-size="18" font-weight="400" fill="#193650">Shared Vivado job lock</text>
+<text x="1106" y="483" text-anchor="middle" font-size="18" font-weight="400" fill="#193650">Hourly reporting</text>
+<rect x="346" y="322" width="588" height="42" rx="10" fill="#1D5FAD"/>
+<text x="640.0" y="350.0" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Orca Bot</text>
+<rect x="346" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="402.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">Plan</text>
+<rect x="465" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="521.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">Review</text>
+<rect x="584" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="640.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">Implement</text>
+<rect x="703" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="759.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">Prepare tests</text>
+<rect x="822" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="878.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">Verify</text>
+<rect x="346" y="446" width="588" height="60" rx="10" fill="#FFF2DC" stroke="#D5A050" stroke-width="1.5"/>
+<text x="640.0" y="470.0" text-anchor="middle" font-size="21" font-weight="700" fill="#193650">Engineering Gate</text>
+<text x="640.0" y="496.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">Actions, approvals and evidence checks</text>
+<path d="M640 366V383" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M640 427V444" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)"/>
+<path d="M302 345H324" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)" stroke-dasharray="7 5"/>
+<path d="M978 345H956" fill="none" stroke="#08766E" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M640 531V559" fill="none" stroke="#08766E" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="658" y="553" text-anchor="start" font-size="17" font-weight="700" fill="#08766E">Execution and evidence</text>
+<rect x="48" y="561" width="1184" height="131" rx="10" fill="#F1F5FA" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="640" y="601" text-anchor="middle" font-size="23" font-weight="700" fill="#102D50">Project tools and artifacts</text>
+<rect x="64" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="156.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">Git</text>
+<text x="156.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">Version history</text>
+<rect x="257" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="349.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">Worktrees</text>
+<text x="349.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">Candidate isolation</text>
+<rect x="450" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="542.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">Simulation</text>
+<text x="542.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">Functional checks</text>
+<rect x="643" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="735.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">Vivado</text>
+<text x="735.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">Synth and route</text>
+<rect x="836" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="928.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">Timing reports</text>
+<text x="928.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">WNS and TNS</text>
+<rect x="1029" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="1121.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">SQLite</text>
+<text x="1121.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">State and events</text>
+</svg>

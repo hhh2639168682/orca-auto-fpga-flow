@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1280" height="740" viewBox="0 0 1280 740" role="img" aria-labelledby="title description" font-family="Noto Sans CJK SC, Noto Sans, Arial, sans-serif">
+<title id="title">FPGA Agent Flow 总体架构</title>
+<desc id="description">工程师设定目标并审批构建。Orca 基于工程资料派工，Gate 核验来自 Git、仿真和 Vivado 的证据。</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1D5FAD"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#08766E"/></marker>
+<marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#92580F"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="740" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="7" rx="0" fill="#102D50"/>
+<rect x="0" y="0" width="270" height="7" rx="0" fill="#08766E"/>
+<text x="48" y="69" text-anchor="start" font-size="37" font-weight="700" fill="#102D50">FPGA Agent Flow 总体架构</text>
+<rect x="48" y="95" width="1184" height="60" rx="10" fill="#102D50"/>
+<text x="640.0" y="132.0" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">工程师  ·  优化目标、构建审批与验收</text>
+<rect x="48" y="177" width="1184" height="60" rx="10" fill="#1D5FAD"/>
+<text x="640.0" y="214.0" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Orca  ·  任务协调与进度汇报</text>
+<path d="M640 157V175" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M640 239V263" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="48" y="265" width="252" height="264" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="174.0" y="304" text-anchor="middle" font-size="23" font-weight="700" fill="#102D50">工程知识</text>
+<rect x="326" y="265" width="628" height="264" rx="10" fill="#F5F9FF" stroke="#1D5FAD" stroke-width="1.5"/>
+<text x="640.0" y="304" text-anchor="middle" font-size="23" font-weight="700" fill="#102D50">多智能体协作</text>
+<rect x="980" y="265" width="252" height="264" rx="10" fill="#E7F6F3" stroke="#77B7B0" stroke-width="1.5"/>
+<text x="1106.0" y="304" text-anchor="middle" font-size="23" font-weight="700" fill="#102D50">自动化管理</text>
+<text x="174" y="348" text-anchor="middle" font-size="19" font-weight="400" fill="#193650">设计文档与 RTL</text>
+<text x="174" y="393" text-anchor="middle" font-size="19" font-weight="400" fill="#193650">FPGA 与 IP 手册</text>
+<text x="174" y="438" text-anchor="middle" font-size="19" font-weight="400" fill="#193650">Skills 与 MCP 工具</text>
+<text x="174" y="483" text-anchor="middle" font-size="19" font-weight="400" fill="#193650">项目记忆</text>
+<text x="1106" y="348" text-anchor="middle" font-size="18" font-weight="400" fill="#193650">定时与事件唤醒</text>
+<text x="1106" y="393" text-anchor="middle" font-size="18" font-weight="400" fill="#193650">Worker 并发控制</text>
+<text x="1106" y="438" text-anchor="middle" font-size="18" font-weight="400" fill="#193650">Vivado 共享作业锁</text>
+<text x="1106" y="483" text-anchor="middle" font-size="18" font-weight="400" fill="#193650">整点汇报</text>
+<rect x="346" y="322" width="588" height="42" rx="10" fill="#1D5FAD"/>
+<text x="640.0" y="350.0" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Orca 调度 Bot</text>
+<rect x="346" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="402.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">方案</text>
+<rect x="465" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="521.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">评审</text>
+<rect x="584" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="640.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">实施</text>
+<rect x="703" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="759.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">测试准备</text>
+<rect x="822" y="385" width="112" height="40" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="878.0" y="412.0" text-anchor="middle" font-size="16" font-weight="700" fill="#193650">独立验证</text>
+<rect x="346" y="446" width="588" height="60" rx="10" fill="#FFF2DC" stroke="#D5A050" stroke-width="1.5"/>
+<text x="640.0" y="470.0" text-anchor="middle" font-size="21" font-weight="700" fill="#193650">Gate 工程控制</text>
+<text x="640.0" y="496.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">动作领取、审批与证据校验</text>
+<path d="M640 366V383" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M640 427V444" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)"/>
+<path d="M302 345H324" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)" stroke-dasharray="7 5"/>
+<path d="M978 345H956" fill="none" stroke="#08766E" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M640 531V559" fill="none" stroke="#08766E" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="658" y="553" text-anchor="start" font-size="17" font-weight="700" fill="#08766E">工程执行与证据</text>
+<rect x="48" y="561" width="1184" height="131" rx="10" fill="#F1F5FA" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="640" y="601" text-anchor="middle" font-size="23" font-weight="700" fill="#102D50">工程工具与产物</text>
+<rect x="64" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="156.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">Git</text>
+<text x="156.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">版本记录</text>
+<rect x="257" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="349.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">Worktrees</text>
+<text x="349.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">候选隔离</text>
+<rect x="450" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="542.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">RTL 仿真</text>
+<text x="542.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">功能验证</text>
+<rect x="643" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="735.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">Vivado</text>
+<text x="735.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">综合与布线</text>
+<rect x="836" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="928.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">时序报告</text>
+<text x="928.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">WNS 与 TNS</text>
+<rect x="1029" y="621" width="185" height="58" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="1121.5" y="644.0" text-anchor="middle" font-size="17" font-weight="700" fill="#193650">SQLite</text>
+<text x="1121.5" y="670.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">状态与事件</text>
+</svg>

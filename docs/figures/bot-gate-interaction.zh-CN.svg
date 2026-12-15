@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1280" height="655" viewBox="0 0 1280 655" role="img" aria-labelledby="title description" font-family="Noto Sans CJK SC, Noto Sans, Arial, sans-serif">
+<title id="title">Bot 配置、派工与 Gate 交互</title>
+<desc id="description">工程指令与记忆为 Orca Bot 提供上下文。Bot 向 Gate 领取动作、派发 Worker 并登记正式回执。</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1D5FAD"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#08766E"/></marker>
+<marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#92580F"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="655" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1280" height="7" rx="0" fill="#102D50"/>
+<rect x="0" y="0" width="270" height="7" rx="0" fill="#08766E"/>
+<text x="48" y="69" text-anchor="start" font-size="37" font-weight="700" fill="#102D50">Bot 配置、派工与 Gate 交互</text>
+<rect x="48" y="112" width="279" height="311" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="187.5" y="151" text-anchor="middle" font-size="25" font-weight="700" fill="#102D50">Bot 工作上下文</text>
+<rect x="62" y="172" width="251" height="65" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="187.5" y="198.5" text-anchor="middle" font-size="21" font-weight="700" fill="#193650">AGENTS.md</text>
+<text x="187.5" y="224.5" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">工程协作指令</text>
+<rect x="62" y="251" width="251" height="65" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="187.5" y="277.5" text-anchor="middle" font-size="21" font-weight="700" fill="#193650">SOUL.md</text>
+<text x="187.5" y="303.5" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">角色与派工规则</text>
+<rect x="62" y="330" width="251" height="65" rx="10" fill="#FFFFFF" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="187.5" y="356.5" text-anchor="middle" font-size="21" font-weight="700" fill="#193650">MEMORY.md</text>
+<text x="187.5" y="382.5" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">决策与工程经验</text>
+<rect x="461" y="137" width="324" height="239" rx="10" fill="#1D5FAD"/>
+<text x="623.0" y="224.5" text-anchor="middle" font-size="29" font-weight="700" fill="#FFFFFF">Orca Bot</text>
+<text x="623.0" y="250.5" text-anchor="middle" font-size="18" font-weight="400" fill="#FFFFFF">领取动作并组装任务说明</text>
+<text x="623.0" y="276.5" text-anchor="middle" font-size="18" font-weight="400" fill="#FFFFFF">选择角色、模型与工作区</text>
+<text x="623.0" y="302.5" text-anchor="middle" font-size="18" font-weight="400" fill="#FFFFFF">核对正式完成回执</text>
+<rect x="936" y="137" width="296" height="239" rx="10" fill="#FFF2DC" stroke="#D5A050" stroke-width="1.5"/>
+<text x="1084.0" y="224.5" text-anchor="middle" font-size="29" font-weight="700" fill="#193650">gate.py</text>
+<text x="1084.0" y="250.5" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">阶段状态与动作领取</text>
+<text x="1084.0" y="276.5" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">证据校验与时序判定</text>
+<text x="1084.0" y="302.5" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">构建审批与恢复</text>
+<rect x="422" y="527" width="402" height="82" rx="10" fill="#EAF2FD" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="623.0" y="562.0" text-anchor="middle" font-size="24" font-weight="700" fill="#193650">专业 Worker</text>
+<text x="623.0" y="588.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">方案、评审、实施与验证</text>
+<rect x="940" y="527" width="288" height="82" rx="10" fill="#F1F5FA" stroke="#A9C3E2" stroke-width="1.5"/>
+<text x="1084.0" y="562.0" text-anchor="middle" font-size="24" font-weight="700" fill="#193650">SQLite</text>
+<text x="1084.0" y="588.0" text-anchor="middle" font-size="18" font-weight="400" fill="#3C5571">状态、事件与报告索引</text>
+<path d="M329 256H459" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)" stroke-dasharray="7 5"/>
+<text x="394" y="239" text-anchor="middle" font-size="16" font-weight="700" fill="#1D5FAD">规则与背景</text>
+<path d="M787 196H934" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="861" y="180" text-anchor="middle" font-size="17" font-weight="700" fill="#1D5FAD">next-action</text>
+<path d="M934 256H787" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)"/>
+<text x="861" y="241" text-anchor="middle" font-size="16" font-weight="700" fill="#92580F">动作与编号</text>
+<path d="M787 316H934" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="861" y="301" text-anchor="middle" font-size="16" font-weight="700" fill="#1D5FAD">登记回执</text>
+<path d="M529 378V525" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="514" y="454" text-anchor="end" font-size="17" font-weight="700" fill="#1D5FAD">worker-start</text>
+<path d="M717 525V378" fill="none" stroke="#1D5FAD" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="732" y="454" text-anchor="start" font-size="17" font-weight="700" fill="#1D5FAD">worker_done</text>
+<path d="M1084 378V525" fill="none" stroke="#92580F" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#gold)"/>
+<text x="1100" y="454" text-anchor="start" font-size="17" font-weight="700" fill="#92580F">持久化状态</text>
+</svg>
