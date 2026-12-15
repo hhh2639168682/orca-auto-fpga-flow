@@ -45,20 +45,30 @@ def checkout(directory, commit):
         raise ValueError("worktree has local changes")
 
 
-def implementation(config, baseline, commit):
-    directory = config["candidate_worktree"]
+def commit_within_paths(directory, base, commit, allowed_paths, *, allow_empty=False):
     checkout(directory, commit)
-    git(directory, "merge-base", "--is-ancestor", baseline, commit)
-    if git(directory, "rev-list", "--merges", f"{baseline}..{commit}"):
+    git(directory, "merge-base", "--is-ancestor", base, commit)
+    if git(directory, "rev-list", "--merges", f"{base}..{commit}"):
         raise ValueError("candidate contains a merge commit")
-    paths = git(directory, "diff", "--name-only", "-z", "--no-renames", baseline, commit)
+    paths = git(directory, "diff", "--name-only", "-z", "--no-renames", base, commit)
+    if not paths:
+        if allow_empty:
+            return
+        raise ValueError("candidate has an empty diff or changes outside allowed_paths")
     changed = paths.rstrip("\0").split("\0")
-    if not paths or not all(
+    if not all(
         any(path == prefix or (prefix.endswith("/") and path.startswith(prefix))
-            for prefix in config["allowed_paths"])
+            for prefix in allowed_paths)
         for path in changed
     ):
         raise ValueError("candidate has an empty diff or changes outside allowed_paths")
+
+
+def implementation(config, baseline, commit):
+    allowed = config["allowed_paths"]
+    if isinstance(allowed, dict):
+        allowed = allowed["impl"]
+    commit_within_paths(config["candidate_worktree"], baseline, commit, allowed)
 
 
 def artifact(config, value):

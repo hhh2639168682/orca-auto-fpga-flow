@@ -1,0 +1,28 @@
+{
+  "flow_id": "my-fpga-bugfix",
+  "workflow": "sim",
+  "goal": "Fix protocol bug in RTL and add a directed regression testbench case.",
+  "workspace": "/absolute/path/to/baseline-worktree",
+  "candidate_worktree": "/absolute/path/to/candidate-worktree",
+  "artifacts": "./runtime/artifacts",
+  "database": "./runtime/gate.sqlite3",
+  "claim_seconds": 7200,
+  "allowed_paths": {
+    "impl": ["rtl/"],
+    "tb": ["tb/"]
+  },
+  "simulation_pass_marker": "FPGA_FLOW_PASS",
+  "acceptance": {
+    "kind": "verification",
+    "min_cases": 1,
+    "max_attempts": 3,
+    "close_on_pass": false
+  },
+  "agents": {
+    "plan": {"agent": "codex"},
+    "review": {"agent": "codex"},
+    "impl": {"agent": "codex"},
+    "tb": {"agent": "codex"},
+    "verify": {"agent": "codex"}
+  }
+}

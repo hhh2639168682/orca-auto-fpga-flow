@@ -4,11 +4,11 @@
 
 复制项目配置，选择同一个 Git 仓库的干净基线和候选工作区。各实验线单独配置数据库及产物目录。相对配置路径按 JSON 所在目录解析。`flow_id` 标识同一组器件、工具版本、约束与策略。改变这些条件时建立新的基线与状态库。接入方负责核对基线报告确实来自传入提交和该构建配置。
 
-配置中 `allowed_paths` 可填完整的 Git 相对文件路径，或以斜杠结尾的目录前缀，例如 `rtl/`。请在独立开发工作区接入项目，按团队规定授予 Worker 的读写权限。Gate 会在交付时检查提交范围。测试台产物和日志放在 `artifacts`，独立验证阶段保持候选提交固定。
+配置中 `allowed_paths` 可填完整的 Git 相对文件路径或目录前缀列表（如 `["rtl/"]`，仅作用于 `impl`），也可写为按角色映射 `{"impl": ["rtl/"], "tb": ["tb/"]}`，允许 `tb` 在 `impl` 提交之上仅修改测试台目录。请在独立开发工作区接入项目，按团队规定授予 Worker 的读写权限。Gate 会在交付时检查提交范围，独立验证阶段保持候选提交固定。
 
 下面的命令均通过 `fpga-flow --config /path/project.json <命令>` 调用。变更状态的登记采用唯一事件 ID，保留同一文件可重复提交。
 
-- `init --baseline <完整提交> --report <产物目录相对路径>` 初始化已布线基线。
+- `init --baseline <完整提交> [--report <相对路径>] [--utilization-report <相对路径>]` 初始化基线；`sim` 工作流无需 `--report`。
 - `status` 查看 SQLite 中的状态。`should-tick` 检查是否有可自动派发的 Worker。
 - `next-action` 返回 action 和原始工作版本。有正在处理的动作时返回相同编号及重放标志。
 - 阶段为 `candidate` 时，操作者把候选工作区签出至当前基线，再用 `next-action` 取得编号，用 `candidate-created --action-id ID --event-id ID` 登记。
@@ -44,7 +44,7 @@ Worker 产物 `worker/<action_id>/result.json` 至少包含 `artifact` 与 `cand
 
 将团队已有的综合和实现包装器填入 `commands.synth` 和 `commands.route`。每个命令是由操作者配置的参数数组。使用 `run-build --lock /absolute/shared-vivado.lock` 执行当前可运行的一个阶段。由 Bot 或运维通过现有后台作业管理方式运行该命令，保持执行与聊天会话独立。第二个阶段等综合报告登记后才可启动。同一主机上共享 EDA 资源的项目使用同一个锁路径。
 
-包装器在指定工作区执行，输出放到 `FPGA_FLOW_OUTPUT`。环境提供 `FPGA_FLOW_STAGE`、`FPGA_FLOW_ACTION_ID`、`FPGA_FLOW_JOB_ID`、`FPGA_FLOW_BASELINE`、`FPGA_FLOW_CANDIDATE`、`FPGA_FLOW_WORKTREE`、`FPGA_FLOW_TIMING_REPORT`。布线另可用 `FPGA_FLOW_SYNTH_REPORT` 定位上一阶段产物目录。综合输出设计状态为 Synthesized 的 timing summary。布线输出 Routed 状态的完整 `report_timing_summary`，包括目标时钟和 `check_timing` 的 unconstrained_internal_endpoints 统计。以实际工具退出码结束包装器。脚本应从绑定的提交和既定约束构建。
+包装器在指定工作区执行，输出放到 `FPGA_FLOW_OUTPUT`。环境提供 `FPGA_FLOW_STAGE`、`FPGA_FLOW_ACTION_ID`、`FPGA_FLOW_JOB_ID`、`FPGA_FLOW_BASELINE`、`FPGA_FLOW_CANDIDATE`、`FPGA_FLOW_WORKTREE`、`FPGA_FLOW_TIMING_REPORT`、`FPGA_FLOW_UTILIZATION_REPORT`。布线另可用 `FPGA_FLOW_SYNTH_REPORT` 定位上一阶段产物目录。综合输出设计状态为 Synthesized 的 timing summary；布线输出 Routed 状态的完整 `report_timing_summary`，包括目标时钟和 `check_timing` 的 unconstrained_internal_endpoints 统计。若策略检查资源，向 `FPGA_FLOW_UTILIZATION_REPORT` 写入 Vivado `report_utilization` 输出。以实际工具退出码结束包装器。脚本应从绑定的提交和既定约束构建。
 
 使用自己的作业托管器时，先通过 `register-build --action-id ID --job-id ID` 绑定动作。结束后通过 `record-report FILE` 登记作业。`FILE` 包含 `event_id`、`action_id`、`job_id`、`stage`、`candidate`、`flow_id`、`exit_code`。成功时还须有 `report`（产物根目录相对路径）和 `report_sha256`。
 

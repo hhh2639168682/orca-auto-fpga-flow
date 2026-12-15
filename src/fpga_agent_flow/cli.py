@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-from . import evidence, jobs, orca
+from . import evidence, jobs, orca, policy
 from .gate import configuration, Gate
 
 RESUME = (
@@ -26,7 +26,8 @@ def parser():
     sub = root.add_subparsers(dest="command", required=True)
     init = sub.add_parser("init")
     init.add_argument("--baseline", required=True)
-    init.add_argument("--report", required=True)
+    init.add_argument("--report", default=None)
+    init.add_argument("--utilization-report", default=None)
     for name in ("status", "should-tick", "next-action", "orca-sync", "precheck", "hourly-report"):
         sub.add_parser(name)
     for name in ("record-worker", "record-report", "orca-inbox"):
@@ -59,17 +60,31 @@ def summary(gate):
     state = gate.status()
     claim = state["claim"]
     result = state["last_result"]
-    return dict(
-        project=gate.config["flow_id"], round=state["round"], stage=state["phase"],
-        accepted_baseline_wns_ns=state["baseline_metrics"]["wns"],
-        current_candidate_wns_ns=(result["wns"] if result and state["phase"] in
-                                  {"accepted", "closed", "miss", "exhausted"} else None),
+    acceptance = policy.normalize_acceptance(gate.config)
+    base_metrics = state.get("baseline_metrics") or {}
+    finished = state["phase"] in {"accepted", "closed", "miss", "exhausted"}
+    item = dict(
+        project=gate.config["flow_id"],
+        workflow=policy.workflow_of(gate.config),
+        acceptance=acceptance["kind"],
+        round=state["round"], stage=state["phase"],
+        accepted_baseline_wns_ns=base_metrics.get("wns"),
+        current_candidate_wns_ns=(result.get("wns") if result and finished else None),
         action_id=claim["action_id"] if claim else None,
         operator_action=(state["phase"] in {"approval", "candidate", "synth", "route", "blocked",
                                             "review_rejected"}
                          or bool(claim and claim["expires_at"] <= time.time())),
         note=state["reason"],
     )
+    if state.get("baseline_utilization") is not None:
+        item["accepted_baseline_utilization"] = {
+            k: v["used"] for k, v in state["baseline_utilization"].items()
+        }
+    if result and finished and result.get("utilization") is not None:
+        item["current_candidate_utilization"] = {
+            k: v["used"] for k, v in result["utilization"].items()
+        }
+    return item
 
 
 def execute(args, gates):
@@ -85,7 +100,7 @@ def execute(args, gates):
         return {"dispatches": orca.dispatch(gates, args.lock.resolve(), args.max_workers)}
     gate, = gates
     if name == "init":
-        return gate.init(args.baseline, args.report)
+        return gate.init(args.baseline, args.report, args.utilization_report)
     if name == "status":
         return gate.status()
     if name == "should-tick":

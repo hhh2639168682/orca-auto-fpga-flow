@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Generalize FPGA workflows beyond timing closure: support `sim`, `synth`, and `route` pipelines.
+- Add pluggable `acceptance` policies (`timing`, `verification`, `signoff`, `utilization`) with Vivado `report_utilization` parsing (7-Series and UltraScale) and optional `FPGA_FLOW_UTILIZATION_REPORT` collection.
+- Support per-role `allowed_paths` (`{"impl": [...], "tb": [...]}`) so testbench workers can commit isolated tests while keeping `impl` and `tb` mutually isolated.
+- Add example configurations for bugfix (`sim`), feature development (`synth` signoff), and area optimization (`utilization`), plus workflow documentation and regression tests.
+
 ## 0.1.0rc2
 
 - Add a runnable 64-bit priority encoder example with scripted worker decisions and real Gate checks.

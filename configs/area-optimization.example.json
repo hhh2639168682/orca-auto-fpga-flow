@@ -1,0 +1,35 @@
+{
+  "flow_id": "my-fpga-area-opt",
+  "workflow": "route",
+  "goal": "Reduce LUT utilization by at least 10% while keeping routed timing clean.",
+  "workspace": "/absolute/path/to/baseline-worktree",
+  "candidate_worktree": "/absolute/path/to/candidate-worktree",
+  "artifacts": "./runtime/artifacts",
+  "database": "./runtime/gate.sqlite3",
+  "claim_seconds": 21600,
+  "allowed_paths": ["rtl/"],
+  "methods": ["share datapath muxes", "replace distributed RAM with BRAM"],
+  "simulation_pass_marker": "FPGA_FLOW_PASS",
+  "acceptance": {
+    "kind": "utilization",
+    "target_resource": "luts",
+    "min_reduction_pct": "10.0",
+    "target_max": 4000,
+    "check_timing": true,
+    "allow_timing_regression": false,
+    "target_clock": "user_clk",
+    "max_unconstrained": 0,
+    "max_attempts": 3
+  },
+  "agents": {
+    "plan": {"agent": "codex"},
+    "review": {"agent": "codex"},
+    "impl": {"agent": "codex"},
+    "tb": {"agent": "codex"},
+    "verify": {"agent": "codex"}
+  },
+  "commands": {
+    "synth": ["/absolute/path/to/project-synthesis-script"],
+    "route": ["/absolute/path/to/project-implementation-script"]
+  }
+}
