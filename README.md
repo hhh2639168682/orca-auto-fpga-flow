@@ -1,6 +1,6 @@
 # FPGA Agent Flow
 
-FPGA Agent Flow coordinates FPGA timing experiments with Orca Bot. Independent workers plan, review, implement and verify changes. A Python Gate uses Git commits, test results and Vivado reports to decide whether a candidate can advance.
+FPGA Agent Flow coordinates multi-agent FPGA engineering workflows with Orca Bot — covering feature development, bug fixes, timing closure and resource optimization. Independent workers plan, review, implement and verify changes. A Python Gate uses Git commits, simulation evidence and Vivado reports to decide whether a candidate can advance.
 
 [简体中文](README.zh-CN.md)
 
@@ -45,8 +45,8 @@ The demo uses real temporary Git worktrees and SQLite with simulated worker, sim
 
 1. Install Python 3.10+, Git and Orca on Linux. Set up at least one supported Orca agent.
 2. Install the CLI with `python3 -m pip install .`. Run `fpga-flow --help`.
-3. Copy [the project config](configs/project.example.json). Set your project worktrees, target clock and build commands. Supply your own RTL, tests, constraints and Vivado installation.
-4. Put a routed baseline timing summary under the configured artifacts directory and initialize with `fpga-flow --config /path/to/project.json init --baseline FULL_COMMIT --report baseline.rpt`.
+3. Copy a project config template: [timing optimization](configs/project.example.json), [feature development](configs/feature-dev.example.json), [simulation-only bugfix](configs/bugfix-sim.example.json), or [area optimization](configs/area-optimization.example.json). Set your worktrees, workflow policy and build commands.
+4. Initialize the Gate with `fpga-flow --config /path/to/project.json init --baseline FULL_COMMIT` (adding `--report baseline.rpt` and optionally `--utilization-report util.rpt` when your acceptance policy compares against a baseline build).
 5. Configure the Bot using [the Orca guide](docs/orca-setup.md). Connect simulation and Vivado using [the integration contract](docs/project-integration.md).
 
 A single model can run each role in a separate worker. Set a different model for review in the project config to enable cross-model review. Approve builds from an operator session.
@@ -54,6 +54,7 @@ A single model can run each role in a separate worker. Set a different model for
 ## Design and verification
 
 - [Architecture](docs/architecture.md) covers the Gate, worker receipts and recovery.
+- [General FPGA workflows](docs/workflows.md) covers `sim`, `synth` signoff, `route` timing closure, utilization optimization and per-role `allowed_paths`.
 - [Orchestration roles](docs/multi-agent.md), [scheduled operation](docs/automation.md) and [project knowledge](docs/knowledge-integration.md).
 - [Priority encoder example](examples/timing-optimization/README.md) includes RTL, a testbench and Vivado scripts.
 - [Practice report](docs/case-study.md) describes how a team ran experiments in parallel while serializing Vivado jobs.

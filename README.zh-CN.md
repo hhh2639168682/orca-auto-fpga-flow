@@ -1,6 +1,6 @@
 # FPGA Agent Flow
 
-基于 Orca Bot 的多智能体 FPGA 研发框架。首版以时序优化为例。Agent 分别负责方案、评审、实施和验证，Gate 依据 Git 提交、仿真结果和 Vivado 报告推进工作。
+基于 Orca Bot 的多智能体通用 FPGA 研发框架，覆盖功能开发、缺陷修复、时序优化与资源优化。Agent 分别负责方案、评审、实施、测试与验证，Gate 依据 Git 提交、仿真证据与 Vivado 时序/资源报告推进工作。
 
 [English](README.md)
 
@@ -45,15 +45,15 @@ PYTHONPATH=src python3 examples/offline_demo.py
 
 1. 在 Linux 安装 Python 3.10+、Git 和 Orca，配置一个可用 Agent。
 2. 执行 `python3 -m pip install .`，用 `fpga-flow --help` 查看命令。
-3. 复制[工程配置模板](configs/project.example.json)，填写工作区、目标时钟及实际构建命令。由接入方提供 RTL、测试台、约束和 Vivado 环境。
-4. 把已核对版本的布线基线报告放入工程配置指定的产物目录。执行 `fpga-flow --config /path/to/project.json init --baseline FULL_COMMIT --report baseline.rpt`。
+3. 按场景复制工程配置模板：[时序优化](configs/project.example.json)、[新功能开发（综合签核）](configs/feature-dev.example.json)、[缺陷修复（纯仿真闭环）](configs/bugfix-sim.example.json) 或 [面积/资源优化](configs/area-optimization.example.json)，填写工作区、验收策略及构建命令。
+4. 执行 `fpga-flow --config /path/to/project.json init --baseline FULL_COMMIT` 初始化 Gate（需要基线报告对比时附加 `--report baseline.rpt` 及可选 `--utilization-report util.rpt`）。
 5. 按[Orca 接入指南](docs/orca-setup.md)配置 Bot，按[工程接入约定](docs/project-integration.md)提供仿真和 Vivado 回执。
 
 各角色可使用同一模型的独立实例。需要多模型评审时，修改配置中 `review` 对应的 Agent 和模型即可。
 
 ## 文档
 
-- [架构与工作流](docs/architecture.md)
+- [架构与工作流](docs/architecture.md)、[通用开发场景与验收策略](docs/workflows.md)
 - [角色与交付](docs/multi-agent.md)、[自动化运行](docs/automation.md)、[工程知识接入](docs/knowledge-integration.md)
 - [工程接入及异常恢复](docs/project-integration.md)
 - [64 位优先级编码器案例](examples/timing-optimization/README.md)

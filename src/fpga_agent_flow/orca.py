@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 
-from . import evidence
+from . import evidence, policy
 from .gate import Gate, WORKERS
 
 
@@ -30,17 +30,40 @@ def scheduler_lock(path):
 
 def spec(config, state, action):
     stage = action["stage"]
+    acceptance = policy.normalize_acceptance(config)
+    workflow = policy.workflow_of(config)
+    tb_paths = policy.allowed_paths_for(config, "tb")
     context = dict(
-        action=action, allowed_paths=config["allowed_paths"], goal=config["goal"],
-        flow_id=config["flow_id"], timing=config["timing"], artifacts=config["artifacts"],
+        action=action, workflow=workflow, acceptance=acceptance,
+        allowed_paths=config["allowed_paths"], goal=config["goal"],
+        flow_id=config["flow_id"], artifacts=config["artifacts"],
         deliveries=state["deliveries"],
     )
+    if "timing" in config:
+        context["timing"] = config["timing"]
+    if state.get("baseline_metrics") is not None:
+        context["baseline_metrics"] = state["baseline_metrics"]
+    if state.get("baseline_utilization") is not None:
+        context["baseline_utilization"] = state["baseline_utilization"]
+
     path = Path(config["artifacts"]) / "worker" / action["action_id"] / "result.json"
+    plan_tasks = {
+        "timing": "Read the baseline report and propose a same-cycle timing improvement. Record the intended change, risk and acceptance tests.",
+        "verification": "Read the project goal and baseline repository, then propose the RTL/testbench change, risks and verification plan.",
+        "signoff": "Read the project goal and baseline evidence, then propose the engineering change, risk analysis, verification plan and build signoff checks.",
+        "utilization": "Read the baseline utilization and timing evidence, then propose a resource optimization without breaking functional equivalence or timing guardrails.",
+    }
+    tb_task = (
+        "Prepare or update independent tests under the allowed testbench paths, commit only allowed testbench changes if needed, "
+        "and return the full candidate commit (or keep it unchanged) along with test artifacts under the artifact directory."
+        if tb_paths else
+        "Prepare or identify the independent tests and store test artifacts under the artifact directory. Keep the candidate commit fixed."
+    )
     tasks = {
-        "plan": "Read the baseline report and propose a same-cycle timing improvement. Record the intended change, risk and acceptance tests.",
+        "plan": plan_tasks[acceptance["kind"]],
         "review": "Review the proposal independently. Set verdict to approve, approve_with_conditions, or reject.",
         "impl": "Implement the reviewed change in the assigned worktree. Commit only the allowed changes and return the full candidate commit.",
-        "tb": "Prepare or identify the independent tests and store test artifacts under the artifact directory. Keep the candidate commit fixed.",
+        "tb": tb_task,
         "verify": "Run the project's independent verification. Upload the JSON record and simulation log described by the project integration contract.",
     }
     return (
