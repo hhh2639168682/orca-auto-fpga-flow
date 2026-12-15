@@ -4,6 +4,16 @@ FPGA Agent Flow coordinates FPGA timing experiments with Orca Bot. Independent w
 
 [简体中文](README.zh-CN.md)
 
+## Run the 64-bit priority encoder demo
+
+From the repository root on Linux or WSL, use Python 3.10+, Git and Icarus Verilog (`sudo apt-get install iverilog` on Ubuntu).
+
+```sh
+python3 examples/timing-optimization/run_demo.py
+```
+
+Watch the Gate reject a relaxed clock constraint and check a same-cycle 8×8 encoder against the linear baseline. Review and approval are scripted. Icarus runs 76 cases per design. **Default timing reports are synthetic.** Use `--vivado` to measure timing or `--mock` to replay the workflow without an HDL simulator. [Explore the example and inspect its logs](examples/timing-optimization/README.md)
+
 ## Architecture
 
 ![FPGA Agent Flow architecture showing the engineer, Orca Bot, worker roles, engineering Gate and project tools](docs/figures/architecture.svg)
@@ -45,8 +55,8 @@ A single model can run each role in a separate worker. Set a different model for
 
 - [Architecture](docs/architecture.md) covers the Gate, worker receipts and recovery.
 - [Orchestration roles](docs/multi-agent.md), [scheduled operation](docs/automation.md) and [project knowledge](docs/knowledge-integration.md).
-- [Timing exercise](examples/timing-optimization/README.md) describes a same-cycle optimization on your own design.
+- [Priority encoder example](examples/timing-optimization/README.md) includes RTL, a testbench and Vivado scripts.
 - [Practice report](docs/case-study.md) describes how a team ran experiments in parallel while serializing Vivado jobs.
-- Run `PYTHONPATH=src python3 -m unittest discover -s tests -v` for the portable control-layer tests. They use generated reports and Orca responses. Project acceptance uses your own simulator and Vivado reports.
+- Run `PYTHONPATH=src python3 -m unittest discover -s tests -v` for the portable control-layer tests. The Icarus tests run when iverilog and vvp are available. Project acceptance uses your own simulator and Vivado reports.
 
 Apache-2.0. See [LICENSE](LICENSE).

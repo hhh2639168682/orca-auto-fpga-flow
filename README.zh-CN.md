@@ -4,6 +4,16 @@
 
 [English](README.md)
 
+## 运行 64 位优先级编码器案例
+
+在 Linux 或 WSL 的仓库根目录运行。需要 Python 3.10+、Git 和 Icarus Verilog（Ubuntu 可执行 `sudo apt-get install iverilog`）。
+
+```sh
+python3 examples/timing-optimization/run_demo.py
+```
+
+将线性优先编码改为 8×8 分组结构，保持输出拍数。脚本提供评审与审批，Gate 实际拦截放宽 XDC 的提交，Icarus 分别验证基线和候选的 76 条用例。**默认时序数据为预设值**。用 `--vivado` 实测时序，或用 `--mock` 跳过 RTL 仿真、仅体验流程。[查看案例、运行模式与日志](examples/timing-optimization/README.md)
+
 ## 系统架构
 
 ![FPGA Agent Flow 总体架构，连接工程师、Orca Bot、专业 Worker、Gate 和工程工具](docs/figures/architecture.zh-CN.svg)
@@ -46,7 +56,7 @@ PYTHONPATH=src python3 examples/offline_demo.py
 - [架构与工作流](docs/architecture.md)
 - [角色与交付](docs/multi-agent.md)、[自动化运行](docs/automation.md)、[工程知识接入](docs/knowledge-integration.md)
 - [工程接入及异常恢复](docs/project-integration.md)
-- [同拍时序优化练习](examples/timing-optimization/README.md)
+- [64 位优先级编码器案例](examples/timing-optimization/README.md)
 - [并行实验案例](docs/case-study.md)
 
-控制层回归使用人工构造的报告和回执，执行 `PYTHONPATH=src python3 -m unittest discover -s tests -v`。工程验收使用接入方的真实仿真和布线结果。
+安装 Icarus Verilog 后，回归会一并检查正确和错误的 RTL。运行 `PYTHONPATH=src python3 -m unittest discover -s tests -v`。工程验收使用接入方的真实仿真和布线结果。
