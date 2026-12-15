@@ -1,0 +1,3 @@
+# FPGA project instructions
+
+Specify the baseline worktree, candidate worktree, permitted paths, test commands and evidence directory. Keep source, IP configuration, constraints and timing strategy aligned with the accepted project scope. Use the task's explicit role, action ID and acceptance criteria. Return artifacts through the registered Orca dispatch.
