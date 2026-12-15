@@ -1,0 +1,29 @@
+{
+  "flow_id": "my-fpga",
+  "goal": "Improve the configured setup clock while preserving cycle-by-cycle behavior.",
+  "workspace": "/absolute/path/to/baseline-worktree",
+  "candidate_worktree": "/absolute/path/to/candidate-worktree",
+  "artifacts": "./runtime/artifacts",
+  "database": "./runtime/gate.sqlite3",
+  "claim_seconds": 21600,
+  "allowed_paths": ["rtl/"],
+  "methods": ["group combinational logic", "reduce high fanout"],
+  "simulation_pass_marker": "FPGA_FLOW_PASS",
+  "timing": {
+    "target_clock": "user_clk",
+    "min_gain_ns": "0.100",
+    "max_attempts": 4,
+    "max_unconstrained": 0
+  },
+  "agents": {
+    "plan": {"agent": "codex"},
+    "review": {"agent": "codex"},
+    "impl": {"agent": "codex"},
+    "tb": {"agent": "codex"},
+    "verify": {"agent": "codex"}
+  },
+  "commands": {
+    "synth": ["/absolute/path/to/project-synthesis-script"],
+    "route": ["/absolute/path/to/project-implementation-script"]
+  }
+}
