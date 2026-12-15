@@ -1,0 +1,52 @@
+# FPGA Agent Flow
+
+FPGA Agent Flow coordinates FPGA timing experiments with Orca Bot. Independent workers plan, review, implement and verify changes. A Python Gate uses Git commits, test results and Vivado reports to decide whether a candidate can advance.
+
+[简体中文](README.zh-CN.md)
+
+## Architecture
+
+![FPGA Agent Flow architecture showing the engineer, Orca Bot, worker roles, engineering Gate and project tools](docs/figures/architecture.svg)
+
+The Bot coordinates workers and routes approvals to the engineer. The Gate uses Git commits, simulation evidence and Vivado reports to decide what advances.
+
+<details>
+<summary>Bot interaction, timing workflow and scheduled operation</summary>
+
+![Bot configuration, worker dispatch and Gate interaction](docs/figures/bot-gate-interaction.svg)
+
+![Timing workflow from planning to a decision based on routed evidence](docs/figures/timing-workflow.svg)
+
+![Scheduled dispatch, build handoff and hourly reporting](docs/figures/automation-flow.svg)
+
+</details>
+
+## Try the Gate offline
+
+From the repository root with Python 3.10+ and Git, run
+
+```sh
+PYTHONPATH=src python3 examples/offline_demo.py
+```
+
+The demo uses real temporary Git worktrees and SQLite with simulated worker, simulation and build receipts. No Orca or Vivado installation is needed. It shows why a better setup WNS can still fail a hold check. `accepted` allows negative slack. `closed` covers only the configured checks and requires separate project sign-off.
+
+## Quick start
+
+1. Install Python 3.10+, Git and Orca on Linux. Set up at least one supported Orca agent.
+2. Install the CLI with `python3 -m pip install .`. Run `fpga-flow --help`.
+3. Copy [the project config](configs/project.example.json). Set your project worktrees, target clock and build commands. Supply your own RTL, tests, constraints and Vivado installation.
+4. Put a routed baseline timing summary under the configured artifacts directory and initialize with `fpga-flow --config /path/to/project.json init --baseline FULL_COMMIT --report baseline.rpt`.
+5. Configure the Bot using [the Orca guide](docs/orca-setup.md). Connect simulation and Vivado using [the integration contract](docs/project-integration.md).
+
+A single model can run each role in a separate worker. Set a different model for review in the project config to enable cross-model review. Approve builds from an operator session.
+
+## Design and verification
+
+- [Architecture](docs/architecture.md) covers the Gate, worker receipts and recovery.
+- [Orchestration roles](docs/multi-agent.md), [scheduled operation](docs/automation.md) and [project knowledge](docs/knowledge-integration.md).
+- [Timing exercise](examples/timing-optimization/README.md) describes a same-cycle optimization on your own design.
+- [Practice report](docs/case-study.md) describes how a team ran experiments in parallel while serializing Vivado jobs.
+- Run `PYTHONPATH=src python3 -m unittest discover -s tests -v` for the portable control-layer tests. They use generated reports and Orca responses. Project acceptance uses your own simulator and Vivado reports.
+
+Apache-2.0. See [LICENSE](LICENSE).
